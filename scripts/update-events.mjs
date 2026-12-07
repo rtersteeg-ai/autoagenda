@@ -10,7 +10,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { readFile, writeFile } from "node:fs/promises";
 
-const MODEL = "claude-opus-5-5";
+const MODEL = "claude-haiku-5-5"; // snel en goedkoop; was claude-opus-5-5
 const DAYS_AHEAD = 365;         // hoe ver vooruit we zoeken
 const RECURRING_DAYS = 90;      // terugkerende evenementen alleen voor deze periode invullen
 // Aantal zoekopdrachten per ronde staat bij PASSES hieronder (meer = vollediger, maar duurder)
@@ -18,14 +18,21 @@ const DATA_FILE = "events.json";
 const SOURCES_FILE = "bronnen.json";
 const TYPES = ["cars-coffee", "meeting", "show", "trackday", "toerrit", "kaartleesrit"];
 
-// ONLY_FIXED=1 → alleen de vaste bronnen lezen, niet zoeken op internet (goedkoper)
-const ONLY_FIXED = process.env.ONLY_FIXED === "1";
+// Standaard alleen de vaste bronnen lezen. ONLY_FIXED=0 → ook zoeken op internet (duurder)
+const ONLY_FIXED = process.env.ONLY_FIXED !== "0";
 
-// ---------- Kosten bijhouden (prijzen in dollars, Claude Opus 5.5) ----------
-const PRICE = { input: 4 / 1e6, output: 20 / 1e6, cacheRead: 0.2 / 1e6, cacheWrite: 5 / 1e6, search: 10 / 1000 };
-const cost = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, searches: 0, fetches: 0 };
+// ---------- Kosten bijhouden (prijzen in dollars, Claude Haiku 5.5) ----------
+// Haiku 5.5: $0.10 / $0.50 per miljoen tokens; boven 100K tokens per verzoek $0.50 / $2.50 (hier ruw geschat)
+const PRICE = { input: 0.1 / 1e6, output: 0.5 / 1e6, cacheRead: 0.01 / 1e6, cacheWrite: 0.125 / 1e6, search: 10 / 1000 };
+const LONG_FACTOR = 5;           // toeslag voor verzoeken boven 100K tokens
+const cost = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, searches: 0, fetches: 0, dollars: 0 };
 function addUsage(u) {
   if (!u) return;
+  const promptTokens = (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0);
+  const f = promptTokens > 100000 ? LONG_FACTOR : 1;
+  cost.dollars += f * ((u.input_tokens || 0) * PRICE.input + (u.output_tokens || 0) * PRICE.output +
+    (u.cache_read_input_tokens || 0) * PRICE.cacheRead + (u.cache_creation_input_tokens || 0) * PRICE.cacheWrite);
+  cost.dollars += (u.server_tool_use?.web_search_requests || 0) * PRICE.search;
   cost.input += u.input_tokens || 0;
   cost.output += u.output_tokens || 0;
   cost.cacheRead += u.cache_read_input_tokens || 0;
@@ -34,10 +41,7 @@ function addUsage(u) {
   cost.fetches += u.server_tool_use?.web_fetch_requests || 0;
 }
 function costReport() {
-  const dollars =
-    cost.input * PRICE.input + cost.output * PRICE.output +
-    cost.cacheRead * PRICE.cacheRead + cost.cacheWrite * PRICE.cacheWrite +
-    cost.searches * PRICE.search;
+  const dollars = cost.dollars;
   return `Kosten deze run: ca. $${dollars.toFixed(2)} ` +
     `(${Math.round((cost.input + cost.cacheRead + cost.cacheWrite) / 1000)}k tokens in, ${Math.round(cost.output / 1000)}k uit, ` +
     `${cost.searches} zoekopdrachten, ${cost.fetches} pagina's gelezen)`;
@@ -171,21 +175,19 @@ async function research(pass) {
   const messages = [{ role: "user", content: pass.prompt }];
   let text = "";
   for (let round = 0; round < 6; round++) {
-    const stream = client.beta.messages.stream({
+    const stream = client.messages.stream({
       model: MODEL,
-      max_tokens: 64000,
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default", // bij een weigering automatisch een ander model laten proberen
+      max_tokens: 32000,
       output_config: { effort: pass.effort || "high" },
       tools: [
         ...(pass.searches > 0 ? [{
-          type: "web_search_20260209",
+          type: "web_search_20250305", // Haiku gebruikt de basisversie van web_search
           name: "web_search",
           max_uses: pass.searches,
           user_location: { type: "approximate", country: "NL" },
         }] : []),
         {
-          type: "web_fetch_20260209",
+          type: "web_fetch_20250910", // Haiku gebruikt de basisversie van web_fetch
           name: "web_fetch",
           max_uses: pass.fetches,
           max_content_tokens: 10000, // lange pagina's inkorten (kosten)
