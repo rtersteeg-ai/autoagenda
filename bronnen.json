@@ -1,4 +1,22 @@
 {
+  "vast": [
+    {
+      "url": "https://classiccarratings.com/nl/event-calendar/",
+      "notitie": "ClassicCarRatings evenementenkalender: meetings en shows."
+    },
+    {
+      "url": "https://classiccarratings.com/nl/event-calendar/cars-op-de-cuyp-2/",
+      "notitie": "Cars op de Cuyp, Albert Cuypstraat Amsterdam: terugkerende koffiemeeting elke eerste zondag van de maand."
+    },
+    {
+      "url": "https://www.youngtimersdepodcast.nl/evenementen",
+      "notitie": "Youngtimers De Podcast: organiseert de youngtimermeetings 'Kannetjes & Karretjes' / 'Sparretjes & Karretjes'."
+    },
+    {
+      "url": "https://linktr.ee/koele_karren",
+      "notitie": "Koele Karren ('Oude Karren, Jong Volk'): youngtimermeetings, genummerd (#1 t/m #5 geweest). Nieuwe edities worden vooral op Instagram aangekondigd: zoek ook op 'Koele Karren'."
+    }
+  ],
   "agendas": [
     "https://flevoklassiekers.nl/evenementenkalender/",
     "https://www.ttcircuit.com/evenementen",

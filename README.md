@@ -20,7 +20,7 @@ Elke maandag ──► GitHub Actions start scripts/update-events.mjs
 |---|---|
 | `index.html`, `style.css`, `app.js` | De website zelf |
 | `events.json` | Alle evenementen (wordt automatisch bijgewerkt) |
-| `bronnen.json` | Agendapagina's die elke week opnieuw bekeken worden (groeit vanzelf; je mag er zelf sites aan toevoegen) |
+| `bronnen.json` | Websites die elke week bekeken worden. `vast`: je eigen vaste bronnen (blijven altijd staan, met een notitie voor Claude). `agendas`: pagina's die Claude zelf vond (max. 25, vult zich vanzelf aan) |
 | `scripts/update-events.mjs` | Het zoekscript met Claude (2 rondes: meetings & Cars & Coffee, en shows/trackdays/toerritten/kaartleesritten) |
 | `.github/workflows/update-events.yml` | Planning: wanneer het script draait |
 | `serve.ps1` | Alleen om de site lokaal te bekijken |

@@ -33,9 +33,13 @@ console.log(`Bestaand: ${existing.length} evenementen`);
 // ---------- Agendapagina's die eerder nuttig bleken ----------
 // bronnen.json wordt elke run aangevuld met agendapagina's die Claude vindt.
 // Je kunt er zelf ook websites aan toevoegen.
-let bronnen = { agendas: [] };
+// "vast" = door de eigenaar opgegeven bronnen: die worden nooit automatisch verwijderd.
+let bronnen = { vast: [], agendas: [] };
 try { bronnen = JSON.parse(await readFile(SOURCES_FILE, "utf8")); } catch { /* nog geen bestand */ }
-const agendaList = (bronnen.agendas || []).map((u) => `- ${u}`).join("\n") || "(nog geen)";
+const fixed = bronnen.vast || [];
+const fixedList = fixed.map((b) => `- ${b.url}${b.notitie ? ` — ${b.notitie}` : ""}`).join("\n") || "(geen)";
+const fixedUrls = new Set(fixed.map((b) => b.url));
+const agendaList = (bronnen.agendas || []).filter((u) => !fixedUrls.has(u)).map((u) => `- ${u}`).join("\n") || "(nog geen)";
 
 // ---------- Stap 1: zoeken op internet (twee gerichte rondes) ----------
 const known = existing.map((e) => `- ${e.datum} | ${e.plaats} | ${e.titel}`).join("\n") || "(nog geen)";
@@ -62,7 +66,7 @@ const PASSES = [
   {
     naam: "meetings & cars-coffee",
     searches: 15,
-    fetches: 10,
+    fetches: 10 + fixed.length,
     prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
 Vandaag is het ${iso(today)}. Zoek naar MEETINGS en CARS & COFFEE in Nederland tussen ${iso(today)} en ${iso(until)}:
 - cars-coffee: Cars & Coffee, koffie-ochtenden en andere ochtendmeetings
@@ -74,7 +78,11 @@ Deze evenementen worden vaak alleen kort aangekondigd, dus zoek grondig en gevar
   "JDM meet", "supercar meet", "oldtimertreffen", "meeting ${today.getUTCFullYear() + 1}"
 - op evenementensites (bijv. Eventbrite), websites van autoclubs en merkclubs, lokale nieuwssites,
   en vindbare Facebook-evenementen of Instagram-posts.
-Bekijk eerst met web_fetch deze agendapagina's die eerder nuttig bleken:
+Begin ALTIJD met deze vaste bronnen van de eigenaar: bekijk elke pagina met web_fetch en volg de notitie
+(zoek bijvoorbeeld ook op de naam van de organisator als de pagina zelf geen nieuwe datums noemt):
+${fixedList}
+
+Bekijk daarna met web_fetch de agendapagina's die eerder nuttig bleken:
 ${agendaList}
 
 ${RULES}`,
@@ -208,8 +216,10 @@ const found = parsed.events || [];
 console.log(`Gevonden: ${found.length} evenementen`);
 
 // Nieuwe agendapagina's onthouden voor de volgende keer (max. 25, nieuwste achteraan)
-const agendas = [...new Set([...(bronnen.agendas || []), ...(parsed.agendas || []).filter((u) => /^https?:\/\//.test(u))])].slice(-25);
-await writeFile(SOURCES_FILE, JSON.stringify({ agendas }, null, 2) + "\n");
+const agendas = [...new Set([...(bronnen.agendas || []), ...(parsed.agendas || []).filter((u) => /^https?:\/\//.test(u))])]
+  .filter((u) => !fixedUrls.has(u))
+  .slice(-25);
+await writeFile(SOURCES_FILE, JSON.stringify({ vast: fixed, agendas }, null, 2) + "\n");
 console.log(`Agendapagina's: ${agendas.length}`);
 
 // ---------- Stap 3: controleren en samenvoegen ----------
