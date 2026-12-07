@@ -64,14 +64,16 @@ console.log(`Bestaand: ${existing.length} evenementen`);
 let bronnen = { vast: [], agendas: [] };
 try { bronnen = JSON.parse(await readFile(SOURCES_FILE, "utf8")); } catch { /* nog geen bestand */ }
 const fixed = bronnen.vast || [];
-const fixedList = fixed.map((b) => `- ${b.url}${b.notitie ? ` — ${b.notitie}` : ""}`).join("\n") || "(geen)";
 const fixedUrls = new Set(fixed.map((b) => b.url));
-const agendaList = (bronnen.agendas || []).filter((u) => !fixedUrls.has(u)).map((u) => `- ${u}`).join("\n") || "(nog geen)";
+const MAX_AGENDAS_PER_RUN = 8;  // zelf gevonden agendapagina's die per volledige run gelezen worden
+const agendaUrls = (bronnen.agendas || []).filter((u) => !fixedUrls.has(u)).slice(-MAX_AGENDAS_PER_RUN);
 
-// ---------- Stap 1: zoeken op internet (twee gerichte rondes) ----------
+// ---------- Stap 1: bronnen lezen en zoeken ----------
+// Kosten-les: alles in één lang gesprek laten lezen is duur, omdat Claude bij elke nieuwe pagina
+// alles wat hij al gelezen had opnieuw meeleest. Daarom leest Claude elke bron in een eigen, kort gesprek.
 const known = existing.map((e) => `- ${e.datum} | ${e.plaats} | ${e.titel}`).join("\n") || "(nog geen)";
 
-const RULES = `Regels:
+const BASE_RULES = `Regels:
 - Neem ALLEEN evenementen op die je echt in een bron hebt gevonden, met een concrete datum in de periode.
   Verzin nooit iets. Twijfel je of het doorgaat, laat het dan weg.
 - Terugkerende evenementen (bijv. "elke eerste zondag van de maand") mag je per datum opnemen, maar alleen
@@ -86,36 +88,49 @@ const RULES = `Regels:
 - Geef per evenement: titel, soort, datum, begin- en eindtijd (als bekend), plaats, locatie/adres,
   korte omschrijving (1 zin, in het Nederlands) en de URL van de bron.
 - Noem aan het eind apart de URL's van AGENDAPAGINA'S die je tegenkwam met meerdere Nederlandse
-  autoevenementen (handig om volgende week weer te bekijken).
+  autoevenementen (handig om volgende week weer te bekijken).`;
+
+// Zoekrondes krijgen ook de lijst met bekende evenementen (zodat ze niet dubbel zoeken)
+const RULES = `${BASE_RULES}
 
 Deze evenementen staan al op de kaart; noem ze alleen opnieuw bij nieuwe of gecorrigeerde info:
 ${known}`;
 
-const FIXED_ONLY_PASS = {
-  naam: "alleen vaste bronnen",
-  searches: 0,
-  fetches: 30,
-  prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
-Vandaag is het ${iso(today)}. Lees de vaste bronnen hieronder en haal er alle autoevenementen in Nederland
-tussen ${iso(today)} en ${iso(until)} uit. Je kunt NIET zoeken op internet, alleen pagina's openen met web_fetch.
-Open eerst elke vaste bron, en daarna waar nodig de detailpagina's die erop gelinkt staan (voor locatie,
-tijden of latere datums). Volg de notitie bij elke bron.
-
-Soorten: cars-coffee (Cars & Coffee, ochtendmeetings), meeting (automeetings, treffens, clubmeetings),
+const TYPE_LIST = `Soorten: cars-coffee (Cars & Coffee, ochtendmeetings), meeting (automeetings, treffens, clubmeetings),
 show (shows, beurzen, oldtimerdagen), trackday, toerrit (vaste of uitgepijlde route),
-kaartleesrit (kaartlees-, puzzel-, oriëntatie- en navigatieritten).
+kaartleesrit (kaartlees-, puzzel-, oriëntatie- en navigatieritten).`;
 
-Vaste bronnen:
-${fixedList}
+// Eén kort gesprek per bron: bronpagina + hooguit een paar detailpagina's
+function sourcePass(url, notitie) {
+  return {
+    naam: `bron ${new URL(url).hostname}`,
+    searches: 0,
+    fetches: 4,
+    effort: "medium",
+    prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
+Vandaag is het ${iso(today)}. Open deze pagina met web_fetch en haal er alle autoevenementen in Nederland
+tussen ${iso(today)} en ${iso(until)} uit:
+${url}
+${notitie ? `Notitie van de eigenaar over deze bron: ${notitie}\n` : ""}
+Open alleen extra (detail)pagina's als dat echt nodig is voor een ontbrekende plaats of datum
+(hooguit 3). Je kunt niet zoeken op internet.
 
-${RULES}`,
-};
+${TYPE_LIST}
 
-const PASSES = ONLY_FIXED ? [FIXED_ONLY_PASS] : [
+${BASE_RULES}`,
+  };
+}
+
+const SOURCE_PASSES = [
+  ...fixed.map((b) => sourcePass(b.url, b.notitie)),
+  ...(ONLY_FIXED ? [] : agendaUrls.map((u) => sourcePass(u, ""))),
+];
+
+const SEARCH_PASSES = ONLY_FIXED ? [] : [
   {
-    naam: "meetings & cars-coffee",
-    searches: 15,
-    fetches: 10 + fixed.length,
+    naam: "zoeken: meetings & cars-coffee",
+    searches: 12,
+    fetches: 4,
     prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
 Vandaag is het ${iso(today)}. Zoek naar MEETINGS en CARS & COFFEE in Nederland tussen ${iso(today)} en ${iso(until)}:
 - cars-coffee: Cars & Coffee, koffie-ochtenden en andere ochtendmeetings
@@ -127,19 +142,16 @@ Deze evenementen worden vaak alleen kort aangekondigd, dus zoek grondig en gevar
   "JDM meet", "supercar meet", "oldtimertreffen", "meeting ${today.getUTCFullYear() + 1}"
 - op evenementensites (bijv. Eventbrite), websites van autoclubs en merkclubs, lokale nieuwssites,
   en vindbare Facebook-evenementen of Instagram-posts.
-Begin ALTIJD met deze vaste bronnen van de eigenaar: bekijk elke pagina met web_fetch en volg de notitie
-(zoek bijvoorbeeld ook op de naam van de organisator als de pagina zelf geen nieuwe datums noemt):
-${fixedList}
-
-Bekijk daarna met web_fetch de agendapagina's die eerder nuttig bleken:
-${agendaList}
+Zoek ook naar nieuwe edities van deze organisatoren (hun eigen websites worden al apart gelezen):
+"Koele Karren", "Kannetjes & Karretjes", "Cars op de Cuyp".
+Gebruik web_fetch spaarzaam: alleen als een zoekresultaat niet genoeg informatie geeft.
 
 ${RULES}`,
   },
   {
-    naam: "shows, trackdays, toerritten & kaartleesritten",
-    searches: 10,
-    fetches: 5 + fixed.length,
+    naam: "zoeken: shows, trackdays, toerritten & kaartleesritten",
+    searches: 8,
+    fetches: 3,
     prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
 Vandaag is het ${iso(today)}. Zoek naar autoevenementen in Nederland tussen ${iso(today)} en ${iso(until)}:
 - show: autoshows, beurzen, oldtimer- en youngtimerdagen
@@ -148,10 +160,8 @@ Vandaag is het ${iso(today)}. Zoek naar autoevenementen in Nederland tussen ${is
 - kaartleesrit: kaartleesritten, puzzelritten, oriëntatieritten en navigatierally's waarbij de route met
   een kaart of opdrachten gevonden moet worden (zoek ook op "kaartleesrit", "puzzelrit", "oriëntatierit",
   "navigatierit", "rally kaartlezen", "pijlenrit", en op websites van rallyclubs en oldtimerclubs)
-
-Bekijk eerst met web_fetch de vaste bronnen van de eigenaar die over shows, trackdays, toerritten of
-kaartleesritten gaan (sla bronnen die alleen over meetings gaan over):
-${fixedList}
+De grote agenda's (Auto Motor Klassiek, RallyNews, Autobaak, DHRC, KNAC) worden al apart gelezen:
+zoek vooral naar wat daar NIET op staat. Gebruik web_fetch spaarzaam.
 
 ${RULES}`,
   },
@@ -166,7 +176,7 @@ async function research(pass) {
       max_tokens: 64000,
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default", // bij een weigering automatisch een ander model laten proberen
-      output_config: { effort: "high" },
+      output_config: { effort: pass.effort || "high" },
       tools: [
         ...(pass.searches > 0 ? [{
           type: "web_search_20260209",
@@ -178,7 +188,7 @@ async function research(pass) {
           type: "web_fetch_20260209",
           name: "web_fetch",
           max_uses: pass.fetches,
-          max_content_tokens: 15000, // lange pagina's inkorten (kosten)
+          max_content_tokens: 10000, // lange pagina's inkorten (kosten)
         },
       ],
       messages,
@@ -199,14 +209,23 @@ async function research(pass) {
   return text;
 }
 
+// Bronnen 3 tegelijk lezen (sneller), daarna de zoekrondes
+const ALL_PASSES = [...SOURCE_PASSES, ...SEARCH_PASSES];
+console.log(`Te doen: ${SOURCE_PASSES.length} bronnen apart lezen, ${SEARCH_PASSES.length} zoekrondes`);
 const researchTexts = [];
-for (const pass of PASSES) {
-  try {
-    researchTexts.push(await research(pass));
-  } catch (err) {
-    console.error(`[${pass.naam}] mislukt: ${err.message}`); // de andere ronde kan nog wel lukken
+const queue = [...ALL_PASSES];
+async function worker() {
+  while (queue.length) {
+    const pass = queue.shift();
+    try {
+      researchTexts.push(`## ${pass.naam}\n${await research(pass)}`);
+    } catch (err) {
+      console.error(`[${pass.naam}] mislukt: ${err.message}`); // de andere bronnen kunnen nog wel lukken
+      if (/credit balance/i.test(err.message)) { queue.length = 0; } // geen tegoed: meteen stoppen
+    }
   }
 }
+await Promise.all([worker(), worker(), worker()]);
 const research_ = researchTexts.join("\n\n---\n\n");
 if (!research_.trim()) throw new Error("Geen zoekresultaten ontvangen.");
 
