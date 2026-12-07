@@ -19,6 +19,10 @@
                  {
                      "url":  "https://www.dhrc.nl/kalender/",
                      "notitie":  "Dutch Historic Rally Club: kalender met klassieke rally\u0027s, veel daarvan kaartleesritten (type kaartleesrit) of toerritten."
+                 },
+                 {
+                     "url":  "https://amac.tv/clubritten/",
+                     "notitie":  "AMAC clubritten: overzicht met datums van kaartleesritten (type kaartleesrit). Open de detailpagina van elke rit (links op de pagina) voor startlocatie en tijden."
                  }
              ],
     "agendas":  [
