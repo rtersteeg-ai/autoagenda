@@ -39,6 +39,10 @@
                  {
                      "url":  "https://amklassiek.nl/oldtimer-evenementen-kalender/",
                      "notitie":  "Auto Motor Klassiek-kalender: groot (100+ evenementen, NL en BE), dagelijks bijgewerkt. Lees ook de rubriekpagina\u0027s /clubdagen/ (meetings, Cars \u0026 Coffee), /toertochten/ (toerritten, kaartleesritten, rally\u0027s) en /beurzen/ (shows) onder deze URL, en volg paginering voor latere datums. NIET opnemen: evenementen in Belgie of elders buiten Nederland, miniaturen- en automobiliabeurzen, veilingen, doorlopende tentoonstellingen en evenementen alleen voor motoren."
+                 },
+                 {
+                     "url":  "https://autobaak.nl/evenementen/",
+                     "notitie":  "Autobaak-evenementenlijst (NL en BE, 12 maanden vooruit). Indeling: autobeurzen, oldtimers, supercars, tuning/JDM en elektrisch = show; merk- en clubdagen = meeting of show; circuit = trackday of show; toertochten = toerrit of kaartleesrit. NIET opnemen: evenementen in Belgie (BE), vakbeurzen (alleen vakbezoekers) en evenementen met \u0027Datum volgt\u0027 zonder concrete dag."
                  }
              ],
     "agendas":  [
