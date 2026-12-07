@@ -43,6 +43,10 @@
     {
       "url": "https://autobaak.nl/evenementen/",
       "notitie": "Autobaak-evenementenlijst (NL en BE, 12 maanden vooruit). Indeling: autobeurzen, oldtimers, supercars, tuning/JDM en elektrisch = show; merk- en clubdagen = meeting of show; circuit = trackday of show; toertochten = toerrit of kaartleesrit. NIET opnemen: evenementen in Belgie (BE), vakbeurzen (alleen vakbezoekers) en evenementen met 'Datum volgt' zonder concrete dag."
+    },
+    {
+      "url": "https://www.rsz.nl/kalender/",
+      "notitie": "Kalender van RSZ (rallysport/ritten). Toerritten = toerrit; kaartlees-, puzzel- en navigatieritten en regelmatigheidsrally's = kaartleesrit; andere evenementen naar soort. NIET opnemen: evenementen buiten Nederland, ledenvergaderingen/ALV, cursussen en evenementen zonder concrete datum."
     }
   ],
   "agendas": [
