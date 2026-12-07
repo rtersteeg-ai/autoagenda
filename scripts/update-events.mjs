@@ -47,6 +47,9 @@ const RULES = `Regels:
   als de bron duidelijk actueel is (recente posts/aankondigingen) en de regel expliciet noemt.
   Zet dan "Terugkerend: ..." in de omschrijving.
 - Alleen evenementen in Nederland.
+- Alleen evenementen waar AUTO'S centraal staan (geen evenementen die alleen over motoren gaan).
+- Alleen evenementen waar bezoekers of deelnemers zich voor kunnen aanmelden of gewoon naartoe kunnen
+  (geen interne ledenvergaderingen).
 - Geef per evenement: titel, soort, datum, begin- en eindtijd (als bekend), plaats, locatie/adres,
   korte omschrijving (1 zin, in het Nederlands) en de URL van de bron.
 - Noem aan het eind apart de URL's van AGENDAPAGINA'S die je tegenkwam met meerdere Nederlandse
