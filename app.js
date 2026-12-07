@@ -82,6 +82,7 @@ function popupHtml(e) {
       <div class="meta">📅 ${esc(fmtLong(e.date))}${tijd ? " · " + esc(tijd) : ""}</div>
       <div class="meta">📍 ${esc(e.locatie)}, ${esc(e.plaats)}</div>
       ${e.voorbeeld ? `<p class="sample">Voorbeeld — geen echt evenement</p>` : ""}
+      ${e.aangemeld ? `<p class="by-org">✓ Aangemeld door de organisator</p>` : ""}
       ${e.omschrijving ? `<p>${esc(e.omschrijving)}</p>` : ""}
       ${/^https?:\/\//.test(e.bron || "") ? `<p><a href="${esc(e.bron)}" target="_blank" rel="noopener">Meer info (bron) →</a></p>` : ""}
       <p><a href="https://www.google.com/maps/dir/?api=1&destination=${e.lat},${e.lng}" target="_blank" rel="noopener">Route plannen →</a></p>
@@ -212,5 +213,24 @@ listEl.addEventListener("click", (ev) => {
   const li = ev.target.closest(".item");
   if (li) select(Number(li.dataset.id));
 });
+
+// ---------- Aanmeldformulier ----------
+const formUrl = (typeof CONFIG !== "undefined" && CONFIG.FORM_URL) || "";
+if (formUrl) {
+  const btn = document.getElementById("submitBtn");
+  const dlg = document.getElementById("submitDialog");
+  const frame = document.getElementById("formFrame");
+  btn.hidden = false;
+  btn.addEventListener("click", () => {
+    if (!frame.src) {
+      const u = new URL(formUrl);
+      if (u.hostname.endsWith("google.com")) u.searchParams.set("embedded", "true");
+      frame.src = u.toString();
+    }
+    dlg.showModal();
+  });
+  document.getElementById("closeDialog").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (ev) => { if (ev.target === dlg) dlg.close(); }); // klik buiten = sluiten
+}
 
 loadEvents().then(() => { buildMarkers(); render(); });

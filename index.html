@@ -16,7 +16,20 @@
         <p>Automeetings, cars &amp; coffee en meer bij jou in de buurt</p>
       </div>
     </div>
+    <button id="submitBtn" class="submit-btn" hidden>+ Evenement aanmelden</button>
   </header>
+
+  <dialog id="submitDialog" class="submit-dialog">
+    <div class="dialog-head">
+      <div>
+        <h2>Evenement aanmelden</h2>
+        <p>Organiseer je een meeting, Cars &amp; Coffee of ander autoevenement? Meld het hier aan.
+           Na een controle staat het binnen ongeveer 6 uur op de kaart.</p>
+      </div>
+      <button class="dialog-close" id="closeDialog" aria-label="Sluiten">✕</button>
+    </div>
+    <iframe id="formFrame" title="Aanmeldformulier" loading="lazy"></iframe>
+  </dialog>
 
   <main class="layout">
     <aside class="sidebar">
@@ -44,6 +57,7 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

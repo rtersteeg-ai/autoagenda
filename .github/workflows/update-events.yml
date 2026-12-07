@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write          # nodig om events.json terug te zetten
 
+concurrency:
+  group: events-json       # nooit tegelijk met het verwerken van aanmeldingen
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
@@ -36,5 +40,6 @@ jobs:
             echo "Geen wijzigingen."
           else
             git commit -m "Evenementen automatisch bijgewerkt"
+            git pull --rebase
             git push
           fi
