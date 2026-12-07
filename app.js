@@ -106,6 +106,7 @@ function inPeriod(e) {
   if (state.period === "week") end.setDate(end.getDate() + 7);
   if (state.period === "month") end.setMonth(end.getMonth() + 1);
   if (state.period === "3m") end.setMonth(end.getMonth() + 3);
+  if (state.period === "year") end.setFullYear(end.getFullYear() + 1);
   return e.date <= end;
 }
 

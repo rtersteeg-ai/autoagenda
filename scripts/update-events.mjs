@@ -11,7 +11,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { readFile, writeFile } from "node:fs/promises";
 
 const MODEL = "claude-opus-5-5";
-const DAYS_AHEAD = 90;          // hoe ver vooruit we zoeken
+const DAYS_AHEAD = 365;         // hoe ver vooruit we zoeken
+const RECURRING_DAYS = 90;      // terugkerende evenementen alleen voor deze periode invullen
 // Aantal zoekopdrachten per ronde staat bij PASSES hieronder (meer = vollediger, maar duurder)
 const DATA_FILE = "events.json";
 const SOURCES_FILE = "bronnen.json";
@@ -23,6 +24,7 @@ const client = new Anthropic(); // leest ANTHROPIC_API_KEY uit de omgeving
 const iso = (d) => d.toISOString().slice(0, 10);
 const today = new Date(); today.setUTCHours(0, 0, 0, 0);
 const until = new Date(today); until.setUTCDate(until.getUTCDate() + DAYS_AHEAD);
+const recurringUntil = new Date(today); recurringUntil.setUTCDate(recurringUntil.getUTCDate() + RECURRING_DAYS);
 
 // ---------- Bestaande data ----------
 const data = JSON.parse(await readFile(DATA_FILE, "utf8"));
@@ -49,7 +51,9 @@ const RULES = `Regels:
   Verzin nooit iets. Twijfel je of het doorgaat, laat het dan weg.
 - Terugkerende evenementen (bijv. "elke eerste zondag van de maand") mag je per datum opnemen, maar alleen
   als de bron duidelijk actueel is (recente posts/aankondigingen) en de regel expliciet noemt.
-  Zet dan "Terugkerend: ..." in de omschrijving.
+  Vul terugkerende evenementen alleen in tot ${iso(recurringUntil)}. Zet "Terugkerend: ..." in de omschrijving.
+- De periode loopt tot een jaar vooruit. Geef voorrang aan de komende 3 maanden, maar neem evenementen
+  die verder weg al met een concrete datum zijn aangekondigd (bijv. jaarkalenders van clubs) ook op.
 - Alleen evenementen in Nederland.
 - Alleen evenementen waar AUTO'S centraal staan (geen evenementen die alleen over motoren gaan).
 - Alleen evenementen waar bezoekers of deelnemers zich voor kunnen aanmelden of gewoon naartoe kunnen

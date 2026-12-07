@@ -93,9 +93,10 @@ body { display: flex; flex-direction: column; }
   border: 0;
   background: transparent;
   color: var(--muted);
-  padding: 7px 4px;
+  padding: 7px 2px;
   border-radius: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
+  white-space: nowrap;
   cursor: pointer;
 }
 .periods button.active { background: var(--accent); color: #fff; font-weight: 600; }

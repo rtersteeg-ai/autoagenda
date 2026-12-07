@@ -8,7 +8,7 @@ Elke week zoekt Claude automatisch op internet naar nieuwe evenementen en zet ze
 ```
 Elke maandag ──► GitHub Actions start scripts/update-events.mjs
                    │
-                   ├─ Claude zoekt op internet naar evenementen (komende 90 dagen)
+                   ├─ Claude zoekt op internet naar evenementen (komend jaar)
                    ├─ resultaten worden gecontroleerd (datum, in NL, bron-link)
                    └─ events.json wordt bijgewerkt en opgeslagen
                           │
