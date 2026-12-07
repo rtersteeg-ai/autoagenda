@@ -89,8 +89,8 @@ const BASE_RULES = `Regels:
 - Alleen evenementen waar AUTO'S centraal staan (geen evenementen die alleen over motoren gaan).
 - Alleen evenementen waar bezoekers of deelnemers zich voor kunnen aanmelden of gewoon naartoe kunnen
   (geen interne ledenvergaderingen).
-- Geef per evenement: titel, soort, datum, begin- en eindtijd (als bekend), plaats, locatie/adres,
-  korte omschrijving (1 zin, in het Nederlands) en de URL van de bron.
+- Geef per evenement: titel, soort, datum, begin- en eindtijd (als bekend), plaats, locatie met het
+  VOLLEDIGE adres zoals het op de bron staat (naam, straat + huisnummer, postcode, plaats), korte omschrijving (1 zin, in het Nederlands) en de URL van de bron.
 - Noem aan het eind apart de URL's van AGENDAPAGINA'S die je tegenkwam met meerdere Nederlandse
   autoevenementen (handig om volgende week weer te bekijken).`;
 
@@ -273,8 +273,10 @@ const extract = await client.messages.create({
   messages: [{
     role: "user",
     content: `Zet alle evenementen uit onderstaande onderzoeksnotities om naar JSON.
-Neem alleen evenementen op met een concrete datum en een bron-URL. Vul lat/lng in met de
-coördinaten van de locatie (zo precies mogelijk, anders het centrum van de plaats).
+Neem alleen evenementen op met een concrete datum en een bron-URL. Neem in "locatie" het volledige
+adres over (straat + huisnummer en postcode als die genoemd worden); "plaats" is de woonplaats van dat adres.
+Vul lat/lng in met de coördinaten van de locatie (zo precies mogelijk, anders het centrum van de plaats);
+de pins worden daarna nog met het adres gecontroleerd.
 Zet in "agendas" de URL's van genoemde agendapagina's met meerdere Nederlandse autoevenementen.
 
 <notities>

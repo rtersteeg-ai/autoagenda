@@ -32,6 +32,9 @@ jobs:
           ONLY_FIXED: "1"
         run: node scripts/update-events.mjs
 
+      - name: Locaties controleren (adressen opzoeken)
+        run: node scripts/geocode.mjs
+
       - name: Wijzigingen opslaan
         run: |
           git config user.name "autoagenda-bot"
