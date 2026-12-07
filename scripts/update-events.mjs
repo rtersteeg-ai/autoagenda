@@ -90,7 +90,7 @@ ${RULES}`,
   {
     naam: "shows, trackdays, toerritten & kaartleesritten",
     searches: 10,
-    fetches: 5,
+    fetches: 5 + fixed.length,
     prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
 Vandaag is het ${iso(today)}. Zoek naar autoevenementen in Nederland tussen ${iso(today)} en ${iso(until)}:
 - show: autoshows, beurzen, oldtimer- en youngtimerdagen
@@ -99,6 +99,10 @@ Vandaag is het ${iso(today)}. Zoek naar autoevenementen in Nederland tussen ${is
 - kaartleesrit: kaartleesritten, puzzelritten, oriëntatieritten en navigatierally's waarbij de route met
   een kaart of opdrachten gevonden moet worden (zoek ook op "kaartleesrit", "puzzelrit", "oriëntatierit",
   "navigatierit", "rally kaartlezen", "pijlenrit", en op websites van rallyclubs en oldtimerclubs)
+
+Bekijk eerst met web_fetch de vaste bronnen van de eigenaar die over shows, trackdays, toerritten of
+kaartleesritten gaan (sla bronnen die alleen over meetings gaan over):
+${fixedList}
 
 ${RULES}`,
   },
