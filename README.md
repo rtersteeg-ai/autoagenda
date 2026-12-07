@@ -45,6 +45,26 @@ Elke maandag ──► GitHub Actions start scripts/update-events.mjs
 Ga naar **Actions → Evenementen bijwerken → Run workflow**. Na een paar minuten staan de eerste echte
 evenementen op de kaart en zijn de voorbeeldevenementen verdwenen. Daarna gaat het elke maandag vanzelf.
 
+## Aanmeldformulier (organisatoren melden zelf aan)
+
+Organisatoren vullen een Google-formulier in via de knop **+ Evenement aanmelden**. Elke 6 uur controleert
+Claude nieuwe aanmeldingen (echt autoevenement? in Nederland? geen spam?) en zet goedgekeurde direct op de kaart.
+
+Instellen:
+1. Maak op **forms.google.com** een formulier met deze vragen: Naam van het evenement, Soort evenement
+   (Cars & Coffee / Meeting / Show / beurs / Trackday / Toerrit), Datum, Begintijd, Eindtijd, Plaats,
+   Adres of locatie, Korte omschrijving, Link (website, Instagram of Facebook).
+2. *Instellingen → Antwoorden*: **geen** e-mailadressen verzamelen en **geen** inloggen vereisen.
+3. *Antwoorden → Koppelen aan Spreadsheets*. In de spreadsheet: *Bestand → Delen → Publiceren op internet*
+   → tabblad met formulierreacties → *CSV* → Publiceren. Kopieer die link.
+4. Zet de CSV-link in GitHub als variabele: *Settings → Secrets and variables → Actions → Variables*
+   → `SUBMISSIONS_CSV_URL`.
+5. Zet de formulierlink in `config.js` bij `FORM_URL`.
+
+Let op: de gepubliceerde CSV is openbaar leesbaar. Vraag in het formulier daarom geen e-mailadressen of andere persoonlijke gegevens.
+
+Testen zonder iets op te slaan: *Actions → Aanmeldingen verwerken → Run workflow* met "Alleen testen" aangevinkt.
+
 ## Kosten
 - Hosting (GitHub Pages) is gratis.
 - Claude: naar schatting € 1–1,50 per zoekronde, dus ongeveer € 4–6 per maand bij één keer per week.
