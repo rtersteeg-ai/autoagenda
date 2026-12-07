@@ -182,16 +182,26 @@ function select(id, { fromMap = false } = {}) {
 
 // ---------- Bediening ----------
 const chipsEl = document.getElementById("typeFilters");
-chipsEl.innerHTML = Object.entries(TYPES).map(([key, t]) =>
-  `<span class="chip" data-type="${key}"><span class="dot" style="background:${t.color}"></span>${esc(t.label)}</span>`
-).join("");
+chipsEl.innerHTML = `<span class="chip on" data-type="">Alles</span>` +
+  Object.entries(TYPES).map(([key, t]) =>
+    `<span class="chip" data-type="${key}"><span class="dot" style="background:${t.color}"></span>${esc(t.label)}</span>`
+  ).join("");
 
+// Standaard staat alles aan. Klik je op een soort, dan zie je alleen die soort;
+// klik op meer soorten om ze erbij te zetten. "Alles" (of alles weer uitklikken) toont weer alles.
+const picked = new Set();
 chipsEl.addEventListener("click", (ev) => {
   const chip = ev.target.closest(".chip");
   if (!chip) return;
   const type = chip.dataset.type;
-  state.types.has(type) ? state.types.delete(type) : state.types.add(type);
-  chip.classList.toggle("off", !state.types.has(type));
+  if (!type) picked.clear();
+  else picked.has(type) ? picked.delete(type) : picked.add(type);
+
+  state.types = new Set(picked.size ? picked : Object.keys(TYPES));
+  chipsEl.querySelectorAll(".chip").forEach((c) => {
+    const t = c.dataset.type;
+    c.classList.toggle("on", t ? picked.has(t) : picked.size === 0);
+  });
   map.closePopup();
   render();
 });

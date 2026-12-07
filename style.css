@@ -84,7 +84,7 @@ body { display: flex; flex-direction: column; }
   transition: opacity .15s, border-color .15s;
 }
 .chip .dot { width: 9px; height: 9px; border-radius: 50%; }
-.chip.off { opacity: .4; }
+.chip.on { border-color: var(--text); background: var(--panel); font-weight: 600; }
 .chip:hover { border-color: var(--muted); }
 
 .periods { display: flex; background: var(--panel-2); border-radius: 10px; padding: 3px; }
