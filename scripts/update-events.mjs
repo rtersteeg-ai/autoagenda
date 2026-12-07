@@ -167,7 +167,6 @@ const eventSchema = {
         additionalProperties: false,
       },
     },
-  },
     agendas: {
       type: "array",
       description: "URL's van agendapagina's met meerdere Nederlandse autoevenementen",
