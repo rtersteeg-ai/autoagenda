@@ -95,7 +95,31 @@ for (const e of data.events) {
   }
 }
 
-if (changed) {
+// Dubbelen: zelfde dag, (bijna) zelfde plek en dezelfde soort of een gelijkende titel
+// (bv. plaats "Almere" en "Almere Stad" voor hetzelfde evenement)
+const words = (t) => new Set((t || "").toLowerCase().split(/[^a-z0-9à-ü]+/).filter((w) => w.length >= 5));
+const similar = (a, b) => [...words(a.titel)].some((w) => words(b.titel).has(w));
+const kept = [];
+let removed = 0;
+for (const e of data.events) {
+  // Op een circuit kunnen op één dag meerdere trackdays van verschillende organisatoren zijn:
+  // die alleen samenvoegen als de titel precies gelijk is
+  const same = (k) => (k.type === "trackday" || e.type === "trackday")
+    ? norm(k.titel) === norm(e.titel)
+    : (k.type === e.type || similar(k, e));
+  const dup = kept.findIndex((k) => k.datum === e.datum && km(k, e) < 0.3 && same(k));
+  if (dup < 0) { kept.push(e); continue; }
+  removed++;
+  const k = kept[dup];
+  // aanmelding van de organisator gaat voor; anders de versie met de langste omschrijving
+  const better = (e.aangemeld && !k.aangemeld) ||
+    (!!e.aangemeld === !!k.aangemeld && (e.omschrijving || "").length > (k.omschrijving || "").length);
+  if (better) kept[dup] = e;
+  console.log(`🗑️  dubbel verwijderd: ${e.datum} ${(better ? k : e).titel} (${(better ? k : e).plaats})`);
+}
+data.events = kept;
+
+if (changed || removed) {
   await writeFile(DATA_FILE, JSON.stringify(data, null, 2) + "\n");
 }
-console.log(`Locaties gecontroleerd: ${data.events.length} evenementen, ${changed} pins verplaatst.`);
+console.log(`Locaties gecontroleerd: ${data.events.length} evenementen, ${changed} pins verplaatst, ${removed} dubbelen verwijderd.`);
