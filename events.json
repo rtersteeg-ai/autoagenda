@@ -1,5 +1,5 @@
 {
-  "bijgewerkt": "2026-12-07T12:15:20.536Z",
+  "bijgewerkt": "2026-12-07T12:21:05.997Z",
   "events": [
     {
       "titel": "DF @ Zandvoort deel CCXXV (DF Trackdays)",
@@ -93,17 +93,17 @@
       "bron": "https://www.ttcircuit.com/evenementen"
     },
     {
-      "titel": "DHRC Rallyhappening 2026",
+      "titel": "DHRC Rallyhappening",
       "type": "kaartleesrit",
       "datum": "2026-12-12",
       "start": "",
       "eind": "",
       "plaats": "Heeze",
-      "locatie": "Kapellerput, Somerenseweg 100, 5591 TN Heeze",
-      "lat": 51.381,
-      "lng": 5.594,
-      "omschrijving": "Tweedaags rallyweekend (12 en 13 december) waarmee de DHRC het rallyjaar afsluit. Telt mee voor het NK. Kosten: €400.",
-      "bron": "https://rallynews.eu/evenement/dhrc-rallyhappening/"
+      "locatie": "Hotel Kapellerput, Somerenseweg 100, 5591 TN Heeze",
+      "lat": 51.385,
+      "lng": 5.586,
+      "omschrijving": "Anderhalf-daagse rit als seizoensafsluiter van de DHRC met zaterdagavondfeest en NK-prijsuitreiking; inschrijving via de bron.",
+      "bron": "https://www.dhrc.nl/kalender/?event=1628"
     },
     {
       "titel": "RSZ Autosport trackday Zandvoort",
@@ -158,29 +158,29 @@
       "bron": "https://flevoklassiekers.nl/event/verlichte-boerderijenroute-n-o-p-2/"
     },
     {
-      "titel": "Finalerit NRF (6e)",
+      "titel": "Finalerit NRF",
       "type": "kaartleesrit",
       "datum": "2026-12-19",
       "start": "09:01",
-      "eind": "16:00",
+      "eind": "",
       "plaats": "Cuijk",
-      "locatie": "Évive aan het Water, Lange Linden 35a, 5433 NB Cuijk",
-      "lat": 51.7285,
-      "lng": 5.884,
-      "omschrijving": "Seizoensafsluiter van de AMAC en de NRF in Expert-, Sport- en Tourklasse. De rit telt mee voor beide kampioenschappen. De starttafel is open vanaf 08:00. Inschrijven kan alleen nog via een reservelijst.",
+      "locatie": "Évive aan het Water, Lange Linden 35a, 5433NB Cuijk",
+      "lat": 51.729,
+      "lng": 5.8806,
+      "omschrijving": "Afsluitende kaartleesrit van het rallyjaar van AMAC en NRF met lunch en afsluitend diner; inschrijving kost € 95 per team.",
       "bron": "https://amac.tv/dagritten/finalerit-nrf/"
     },
     {
-      "titel": "Sparretjes & Karretjes #10; Winters Paradijs",
+      "titel": "Sparretjes & Karretjes #10: Winters Paradijs",
       "type": "meeting",
       "datum": "2026-12-19",
       "start": "10:00",
       "eind": "13:00",
       "plaats": "Nederhemert",
       "locatie": "Classic Paradise, Ambachtshof 17, 5317 NN Nederhemert",
-      "lat": 51.7625,
-      "lng": 5.1705,
-      "omschrijving": "Winterse youngtimermeeting van Youngtimers De Podcast en Classic Paradise vlak voor de kerst. Er zijn maar 75 plekken, dus aanmelden is nodig.",
+      "lat": 51.8917,
+      "lng": 5.2167,
+      "omschrijving": "Winterse youngtimermeeting van Youngtimers De Podcast met Classic Paradise, met 75 plekken; aanmelden via de bronpagina.",
       "bron": "https://www.youngtimersdepodcast.nl/event-details-registration/sparretjes-karretjes-10-winters-paradijs"
     },
     {
@@ -223,16 +223,16 @@
       "bron": "https://vriendenkring-klassiekers.nl/event/nieuwjaars-cars-coffee/"
     },
     {
-      "titel": "Openingsrit AMAC",
+      "titel": "Openingsrit",
       "type": "kaartleesrit",
       "datum": "2027-01-13",
       "start": "19:31",
       "eind": "",
       "plaats": "Woudenberg",
-      "locatie": "Restaurant Schimmel 1885, Stationsweg Oost 243, 3931 EP Woudenberg",
-      "lat": 52.078,
-      "lng": 5.395,
-      "omschrijving": "Eerste kaartleesrit op woensdagavond van het AMAC-seizoen 2027. De locatie is open vanaf 18:00.",
+      "locatie": "Restaurant Schimmel 1885, Stationsweg Oost 243, Woudenberg",
+      "lat": 52.0389,
+      "lng": 5.4058,
+      "omschrijving": "Eerste woensdagavondrit van het AMAC-seizoen, inschrijving ter plaatse; deelname kost € 20 tot € 26 per team.",
       "bron": "https://amac.tv/avondritten/openingsrit/"
     },
     {
@@ -242,36 +242,36 @@
       "start": "",
       "eind": "",
       "plaats": "Maastricht",
-      "locatie": "MECC Maastricht, Forum 100, Maastricht",
-      "lat": 50.838,
-      "lng": 5.716,
-      "omschrijving": "De 32e editie van de grote klassiekerbeurs, van 14 t/m 17 januari, in het teken van 100 jaar Mille Miglia. Met ruim 300 exposanten en de tweede Supercar Foyer.",
-      "bron": "https://autobaak.nl/evenementen/interclassics-maastricht/"
+      "locatie": "MECC Maastricht",
+      "lat": 50.8414,
+      "lng": 5.7134,
+      "omschrijving": "32e editie van de oldtimerbeurs met 300+ exposanten, in het teken van het honderdjarig jubileum van de Mille Miglia; loopt t/m zondag 17 januari 2027.",
+      "bron": "https://www.knac.nl/interclassics-maastricht-staat-in-2027-in-het-teken-van-de-mille-miglia/"
     },
     {
-      "titel": "Kever Winter Festijn 2027",
+      "titel": "Kever Winterfestijn 2027",
       "type": "show",
       "datum": "2027-01-30",
       "start": "",
       "eind": "",
       "plaats": "Rosmalen",
-      "locatie": "Autotron Rosmalen, Graafsebaan 133, Rosmalen",
-      "lat": 51.711,
-      "lng": 5.367,
-      "omschrijving": "Tweedaags evenement (30 en 31 januari) over luchtgekoelde Volkswagens, met Kevers, Porsches, VW-busjes en onderdelen.",
-      "bron": "https://autobaak.nl/evenementen/kever-winter-festijn/"
+      "locatie": "Autotron Rosmalen, Graafsebaan 133",
+      "lat": 51.712,
+      "lng": 5.387,
+      "omschrijving": "Winterfestijn voor liefhebbers van Kevers en klassieke Volkswagens, zaterdag 30 en zondag 31 januari 2027.",
+      "bron": "https://amklassiek.nl/oldtimer-evenementen-kalender/"
     },
     {
-      "titel": "Cars & Coffee Vriendenkring Klassiekers",
+      "titel": "Cars & Coffee (Almere)",
       "type": "cars-coffee",
       "datum": "2027-02-07",
       "start": "11:00",
       "eind": "13:00",
       "plaats": "Almere",
-      "locatie": "Strand 22, Esplanade 14, 1315 TA Almere",
-      "lat": 52.3695,
-      "lng": 5.2175,
-      "omschrijving": "Ochtend met koffie of thee en klassiekers kijken, alleen voor auto's van 25 jaar of ouder. Ook niet-donateurs kunnen zich aanmelden.",
+      "locatie": "Strand 22 / Esplanade 14, 1315 TA Almere",
+      "lat": 52.352,
+      "lng": 5.22,
+      "omschrijving": "Ochtendmeeting met koffie of thee en elkaars auto's bewonderen; alleen auto's van 25 jaar of ouder. Niet-donateurs kunnen zich via een link aanmelden.",
       "bron": "https://vriendenkring-klassiekers.nl/event/cars-coffee-3/"
     },
     {
@@ -294,11 +294,11 @@
       "start": "",
       "eind": "",
       "plaats": "Diepenheim",
-      "locatie": "Start in Diepenheim",
-      "lat": 52.2,
-      "lng": 6.555,
-      "omschrijving": "De 5e editie van deze kaartleesrally voor Saabs. De inschrijving is open. Kosten: €275.",
-      "bron": "https://amklassiek.nl/evenement/saab-winter-rally-2027/"
+      "locatie": "Start in Diepenheim (exact adres niet vermeld)",
+      "lat": 52.16,
+      "lng": 6.57,
+      "omschrijving": "5e editie van de kaartleesrally voor Saab-liefhebbers en historische auto's; inschrijving is geopend.",
+      "bron": "https://amklassiek.nl/oldtimer-evenementen-kalender/"
     },
     {
       "titel": "Oldtimergarage Lemmer Aukema (De Flevoklassiekers)",
@@ -483,6 +483,19 @@
       "bron": "https://www.knac.nl/knac-voorjaarsrit-2027-recreatief-wedstrijd-10-april-brabantse-peel/"
     },
     {
+      "titel": "KNAC Voorjaarsrit 2027",
+      "type": "kaartleesrit",
+      "datum": "2027-04-10",
+      "start": "",
+      "eind": "",
+      "plaats": "Brabantse Peel en Limburgse Peel",
+      "locatie": "Brabantse Peel en Limburgse Peel (geen startlocatie vermeld)",
+      "lat": 51.47,
+      "lng": 5.85,
+      "omschrijving": "Jaarlijkse KNAC-ritdag door de Peel, met een recreatieve en een wedstrijdvariant voor equipes van twee personen.",
+      "bron": "https://www.knac.nl/knac-voorjaarsrit-2027-recreatief-wedstrijd-10-april-brabantse-peel/"
+    },
+    {
       "titel": "King Cruise 2027",
       "type": "meeting",
       "datum": "2027-04-11",
@@ -541,10 +554,10 @@
       "start": "",
       "eind": "",
       "plaats": "Weesp",
-      "locatie": "Weesp (plaats afgeleid uit de naam)",
-      "lat": 52.307,
-      "lng": 5.042,
-      "omschrijving": "Klassieke rally-dag, 16e editie.",
+      "locatie": "Weesp",
+      "lat": 52.3088,
+      "lng": 5.0439,
+      "omschrijving": "Jaarlijkse historische rit in Weesp.",
       "bron": "https://www.dhrc.nl/kalender/?event=3543605"
     },
     {
@@ -632,10 +645,10 @@
       "start": "19:31",
       "eind": "",
       "plaats": "Woudenberg",
-      "locatie": "Restaurant Schimmel 1885, Stationsweg Oost 243, 3931 EP Woudenberg",
-      "lat": 52.078,
-      "lng": 5.395,
-      "omschrijving": "Kaartleesrit op woensdagavond door het Eemland.",
+      "locatie": "Restaurant Schimmel 1885, Stationsweg Oost 243, Woudenberg (startlocatie nog te controleren; omschrijving noemt Zwartebroek)",
+      "lat": 52.0389,
+      "lng": 5.4058,
+      "omschrijving": "Zomeravondrit langs Putten, georganiseerd met Pijlen-Punten Varia, voor alle niveaus.",
       "bron": "https://amac.tv/avondritten/eemland-ronde/"
     },
     {
@@ -675,6 +688,19 @@
       "lat": 52.3708,
       "lng": 5.2205,
       "omschrijving": "De jaarlijkse klassiekershow van Vriendenkring Klassiekers in het centrum van Almere. Verdere details volgen nog.",
+      "bron": "https://vriendenkring-klassiekers.nl/event/midland-classic-show-2/"
+    },
+    {
+      "titel": "Midland Classic Show 2027",
+      "type": "show",
+      "datum": "2027-08-29",
+      "start": "09:00",
+      "eind": "17:00",
+      "plaats": "Almere Stad",
+      "locatie": "MCS, Stadhuisplein, Almere Stad, 1315 HR",
+      "lat": 52.3507,
+      "lng": 5.2647,
+      "omschrijving": "Oldtimershow in Almere; de organisatie heeft nog geen verdere details bekendgemaakt.",
       "bron": "https://vriendenkring-klassiekers.nl/event/midland-classic-show-2/"
     },
     {
