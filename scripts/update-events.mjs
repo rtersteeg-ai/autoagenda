@@ -12,8 +12,9 @@ import { readFile, writeFile } from "node:fs/promises";
 
 const MODEL = "claude-opus-5-5";
 const DAYS_AHEAD = 90;          // hoe ver vooruit we zoeken
-const MAX_SEARCHES = 20;        // max. aantal webzoekopdrachten per run (kosten!)
+// Aantal zoekopdrachten per ronde staat bij PASSES hieronder (meer = vollediger, maar duurder)
 const DATA_FILE = "events.json";
+const SOURCES_FILE = "bronnen.json";
 const TYPES = ["cars-coffee", "meeting", "show", "trackday", "toerrit"];
 
 const client = new Anthropic(); // leest ANTHROPIC_API_KEY uit de omgeving
@@ -29,66 +30,117 @@ const data = JSON.parse(await readFile(DATA_FILE, "utf8"));
 let existing = (data.events || []).filter((e) => !e.voorbeeld && e.datum >= iso(today));
 console.log(`Bestaand: ${existing.length} evenementen`);
 
-// ---------- Stap 1: zoeken op internet ----------
+// ---------- Agendapagina's die eerder nuttig bleken ----------
+// bronnen.json wordt elke run aangevuld met agendapagina's die Claude vindt.
+// Je kunt er zelf ook websites aan toevoegen.
+let bronnen = { agendas: [] };
+try { bronnen = JSON.parse(await readFile(SOURCES_FILE, "utf8")); } catch { /* nog geen bestand */ }
+const agendaList = (bronnen.agendas || []).map((u) => `- ${u}`).join("\n") || "(nog geen)";
+
+// ---------- Stap 1: zoeken op internet (twee gerichte rondes) ----------
 const known = existing.map((e) => `- ${e.datum} | ${e.plaats} | ${e.titel}`).join("\n") || "(nog geen)";
 
-const researchPrompt = `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
-Vandaag is het ${iso(today)}. Zoek op internet naar autoevenementen in Nederland tussen ${iso(today)} en ${iso(until)}.
-
-Soorten evenementen:
-- cars-coffee: Cars & Coffee en vergelijkbare ochtendmeetings
-- meeting: automeetings, autotreffens, clubmeetings
-- show: autoshows, beurzen, oldtimer- en youngtimerdagen
-- trackday: trackdays en open circuitdagen
-- toerrit: toerritten en puzzelritten voor auto's
-
-Zoek breed, in het Nederlands en Engels (bijv. "cars and coffee", "automeeting", "autotreffen",
-"oldtimerdag", "trackday Zandvoort", "toerrit", evenementenagenda's van autoclubs en circuits).
-
-Regels:
+const RULES = `Regels:
 - Neem ALLEEN evenementen op die je echt in een bron hebt gevonden, met een concrete datum in de periode.
-  Verzin nooit iets. Twijfel je over de datum of of het doorgaat, laat het dan weg.
+  Verzin nooit iets. Twijfel je of het doorgaat, laat het dan weg.
+- Terugkerende evenementen (bijv. "elke eerste zondag van de maand") mag je per datum opnemen, maar alleen
+  als de bron duidelijk actueel is (recente posts/aankondigingen) en de regel expliciet noemt.
+  Zet dan "Terugkerend: ..." in de omschrijving.
 - Alleen evenementen in Nederland.
 - Geef per evenement: titel, soort, datum, begin- en eindtijd (als bekend), plaats, locatie/adres,
   korte omschrijving (1 zin, in het Nederlands) en de URL van de bron.
+- Noem aan het eind apart de URL's van AGENDAPAGINA'S die je tegenkwam met meerdere Nederlandse
+  autoevenementen (handig om volgende week weer te bekijken).
 
-Deze evenementen staan al op de kaart; noem ze alleen opnieuw als je er nieuwe of gecorrigeerde info over vindt:
-${known}
+Deze evenementen staan al op de kaart; noem ze alleen opnieuw bij nieuwe of gecorrigeerde info:
+${known}`;
 
-Sluit af met een volledige lijst van alle gevonden evenementen.`;
+const PASSES = [
+  {
+    naam: "meetings & cars-coffee",
+    searches: 15,
+    fetches: 10,
+    prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
+Vandaag is het ${iso(today)}. Zoek naar MEETINGS en CARS & COFFEE in Nederland tussen ${iso(today)} en ${iso(until)}:
+- cars-coffee: Cars & Coffee, koffie-ochtenden en andere ochtendmeetings
+- meeting: automeetings, car meets, autotreffens, merk- en clubmeetings (JDM, Euro, Amerikaans, supercars, klassiekers)
 
-const messages = [{ role: "user", content: researchPrompt }];
-let research = "";
+Deze evenementen worden vaak alleen kort aangekondigd, dus zoek grondig en gevarieerd:
+- per regio en grote stad (bijv. "cars and coffee Utrecht", "car meet Rotterdam", "automeeting Brabant")
+- met varianten: "carmeet", "car meet", "cars & coffee", "coffee and cars", "autotreffen", "treffen",
+  "JDM meet", "supercar meet", "oldtimertreffen", "meeting ${today.getUTCFullYear() + 1}"
+- op evenementensites (bijv. Eventbrite), websites van autoclubs en merkclubs, lokale nieuwssites,
+  en vindbare Facebook-evenementen of Instagram-posts.
+Bekijk eerst met web_fetch deze agendapagina's die eerder nuttig bleken:
+${agendaList}
 
-for (let round = 0; round < 6; round++) {
-  const stream = client.beta.messages.stream({
-    model: MODEL,
-    max_tokens: 64000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default", // bij een weigering automatisch een ander model laten proberen
-    output_config: { effort: "high" },
-    tools: [{
-      type: "web_search_20260209",
-      name: "web_search",
-      max_uses: MAX_SEARCHES,
-      user_location: { type: "approximate", country: "NL" },
-    }],
-    messages,
-  });
-  const msg = await stream.finalMessage();
+${RULES}`,
+  },
+  {
+    naam: "shows, trackdays & toerritten",
+    searches: 8,
+    fetches: 4,
+    prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
+Vandaag is het ${iso(today)}. Zoek naar autoevenementen in Nederland tussen ${iso(today)} en ${iso(until)}:
+- show: autoshows, beurzen, oldtimer- en youngtimerdagen
+- trackday: trackdays en open circuitdagen (o.a. Zandvoort, Assen)
+- toerrit: toerritten en puzzelritten voor auto's
 
-  research += msg.content.filter((b) => b.type === "text").map((b) => b.text).join("\n");
-  console.log(`Zoekronde ${round + 1}: stop_reason=${msg.stop_reason}, tokens in/uit=${msg.usage.input_tokens}/${msg.usage.output_tokens}`);
+${RULES}`,
+  },
+];
 
-  if (msg.stop_reason === "refusal") throw new Error("Claude weigerde het verzoek.");
-  if (msg.stop_reason === "pause_turn") {           // lange zoekbeurt: laten doorgaan
-    messages.push({ role: "assistant", content: msg.content });
-    continue;
+async function research(pass) {
+  const messages = [{ role: "user", content: pass.prompt }];
+  let text = "";
+  for (let round = 0; round < 6; round++) {
+    const stream = client.beta.messages.stream({
+      model: MODEL,
+      max_tokens: 64000,
+      betas: ["server-side-fallback-2026-07-01"],
+      fallbacks: "default", // bij een weigering automatisch een ander model laten proberen
+      output_config: { effort: "high" },
+      tools: [
+        {
+          type: "web_search_20260209",
+          name: "web_search",
+          max_uses: pass.searches,
+          user_location: { type: "approximate", country: "NL" },
+        },
+        {
+          type: "web_fetch_20260209",
+          name: "web_fetch",
+          max_uses: pass.fetches,
+          max_content_tokens: 15000, // lange pagina's inkorten (kosten)
+        },
+      ],
+      messages,
+    });
+    const msg = await stream.finalMessage();
+
+    text += msg.content.filter((b) => b.type === "text").map((b) => b.text).join("\n");
+    console.log(`[${pass.naam}] ronde ${round + 1}: stop_reason=${msg.stop_reason}, tokens in/uit=${msg.usage.input_tokens}/${msg.usage.output_tokens}`);
+
+    if (msg.stop_reason === "refusal") { console.warn(`[${pass.naam}] geweigerd, overgeslagen`); break; }
+    if (msg.stop_reason === "pause_turn") {           // lange zoekbeurt: laten doorgaan
+      messages.push({ role: "assistant", content: msg.content });
+      continue;
+    }
+    break;
   }
-  break;
+  return text;
 }
 
-if (!research.trim()) throw new Error("Geen zoekresultaten ontvangen.");
+const researchTexts = [];
+for (const pass of PASSES) {
+  try {
+    researchTexts.push(await research(pass));
+  } catch (err) {
+    console.error(`[${pass.naam}] mislukt: ${err.message}`); // de andere ronde kan nog wel lukken
+  }
+}
+const research_ = researchTexts.join("\n\n---\n\n");
+if (!research_.trim()) throw new Error("Geen zoekresultaten ontvangen.");
 
 // ---------- Stap 2: omzetten naar nette JSON ----------
 const eventSchema = {
@@ -116,7 +168,13 @@ const eventSchema = {
       },
     },
   },
-  required: ["events"],
+    agendas: {
+      type: "array",
+      description: "URL's van agendapagina's met meerdere Nederlandse autoevenementen",
+      items: { type: "string" },
+    },
+  },
+  required: ["events", "agendas"],
   additionalProperties: false,
 };
 
@@ -129,9 +187,10 @@ const extract = await client.messages.create({
     content: `Zet alle evenementen uit onderstaande onderzoeksnotities om naar JSON.
 Neem alleen evenementen op met een concrete datum en een bron-URL. Vul lat/lng in met de
 coördinaten van de locatie (zo precies mogelijk, anders het centrum van de plaats).
+Zet in "agendas" de URL's van genoemde agendapagina's met meerdere Nederlandse autoevenementen.
 
 <notities>
-${research}
+${research_}
 </notities>`,
   }],
 });
@@ -139,8 +198,14 @@ ${research}
 if (extract.stop_reason === "refusal") throw new Error("Claude weigerde de omzetting.");
 const textBlock = extract.content.find((b) => b.type === "text");
 if (!textBlock) throw new Error(`Geen JSON ontvangen (stop_reason=${extract.stop_reason}).`);
-const found = JSON.parse(textBlock.text).events || [];
+const parsed = JSON.parse(textBlock.text);
+const found = parsed.events || [];
 console.log(`Gevonden: ${found.length} evenementen`);
+
+// Nieuwe agendapagina's onthouden voor de volgende keer (max. 25, nieuwste achteraan)
+const agendas = [...new Set([...(bronnen.agendas || []), ...(parsed.agendas || []).filter((u) => /^https?:\/\//.test(u))])].slice(-25);
+await writeFile(SOURCES_FILE, JSON.stringify({ agendas }, null, 2) + "\n");
+console.log(`Agendapagina's: ${agendas.length}`);
 
 // ---------- Stap 3: controleren en samenvoegen ----------
 const inNL = (e) => e.lat > 50.7 && e.lat < 53.7 && e.lng > 3.2 && e.lng < 7.3;
