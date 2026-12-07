@@ -5,6 +5,7 @@ const TYPES = {
   "show":        { label: "Show / beurs",  color: "#4f8cff" },
   "trackday":    { label: "Trackday",      color: "#2fbf71" },
   "toerrit":     { label: "Toerrit",       color: "#b06cff" },
+  "kaartleesrit":{ label: "Kaartleesrit",  color: "#19b8c9" },
 };
 
 // ---------- Hulpfuncties ----------

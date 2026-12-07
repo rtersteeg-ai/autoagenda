@@ -1,6 +1,6 @@
 # Autoagenda NL
 
-Interactieve kaart van Nederland met automeetings, Cars & Coffee, shows, trackdays en toerritten.
+Interactieve kaart van Nederland met automeetings, Cars & Coffee, shows, trackdays, toerritten en kaartleesritten.
 Elke week zoekt Claude automatisch op internet naar nieuwe evenementen en zet ze op de kaart.
 
 ## Hoe het werkt
@@ -21,7 +21,7 @@ Elke maandag ──► GitHub Actions start scripts/update-events.mjs
 | `index.html`, `style.css`, `app.js` | De website zelf |
 | `events.json` | Alle evenementen (wordt automatisch bijgewerkt) |
 | `bronnen.json` | Agendapagina's die elke week opnieuw bekeken worden (groeit vanzelf; je mag er zelf sites aan toevoegen) |
-| `scripts/update-events.mjs` | Het zoekscript met Claude (2 rondes: meetings & Cars & Coffee, en shows/trackdays/toerritten) |
+| `scripts/update-events.mjs` | Het zoekscript met Claude (2 rondes: meetings & Cars & Coffee, en shows/trackdays/toerritten/kaartleesritten) |
 | `.github/workflows/update-events.yml` | Planning: wanneer het script draait |
 | `serve.ps1` | Alleen om de site lokaal te bekijken |
 
@@ -52,7 +52,7 @@ Claude nieuwe aanmeldingen (echt autoevenement? in Nederland? geen spam?) en zet
 
 Instellen:
 1. Maak op **forms.google.com** een formulier met deze vragen: Naam van het evenement, Soort evenement
-   (Cars & Coffee / Meeting / Show / beurs / Trackday / Toerrit), Datum, Begintijd, Eindtijd, Plaats,
+   (Cars & Coffee / Meeting / Show / beurs / Trackday / Toerrit / Kaartleesrit), Datum, Begintijd, Eindtijd, Plaats,
    Adres of locatie, Korte omschrijving, Link (website, Instagram of Facebook).
 2. *Instellingen → Antwoorden*: **geen** e-mailadressen verzamelen en **geen** inloggen vereisen.
 3. *Antwoorden → Koppelen aan Spreadsheets*. In de spreadsheet: *Bestand → Delen → Publiceren op internet*

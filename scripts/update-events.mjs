@@ -15,7 +15,7 @@ const DAYS_AHEAD = 90;          // hoe ver vooruit we zoeken
 // Aantal zoekopdrachten per ronde staat bij PASSES hieronder (meer = vollediger, maar duurder)
 const DATA_FILE = "events.json";
 const SOURCES_FILE = "bronnen.json";
-const TYPES = ["cars-coffee", "meeting", "show", "trackday", "toerrit"];
+const TYPES = ["cars-coffee", "meeting", "show", "trackday", "toerrit", "kaartleesrit"];
 
 const client = new Anthropic(); // leest ANTHROPIC_API_KEY uit de omgeving
 
@@ -80,14 +80,17 @@ ${agendaList}
 ${RULES}`,
   },
   {
-    naam: "shows, trackdays & toerritten",
-    searches: 8,
-    fetches: 4,
+    naam: "shows, trackdays, toerritten & kaartleesritten",
+    searches: 10,
+    fetches: 5,
     prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
 Vandaag is het ${iso(today)}. Zoek naar autoevenementen in Nederland tussen ${iso(today)} en ${iso(until)}:
 - show: autoshows, beurzen, oldtimer- en youngtimerdagen
 - trackday: trackdays en open circuitdagen (o.a. Zandvoort, Assen)
-- toerrit: toerritten en puzzelritten voor auto's
+- toerrit: toerritten voor auto's met een vaste of uitgepijlde route
+- kaartleesrit: kaartleesritten, puzzelritten, oriëntatieritten en navigatierally's waarbij de route met
+  een kaart of opdrachten gevonden moet worden (zoek ook op "kaartleesrit", "puzzelrit", "oriëntatierit",
+  "navigatierit", "rally kaartlezen", "pijlenrit", en op websites van rallyclubs en oldtimerclubs)
 
 ${RULES}`,
   },
