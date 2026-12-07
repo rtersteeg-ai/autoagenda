@@ -1,18 +1,31 @@
 {
-  "bijgewerkt": "2026-12-07T10:37:32.115Z",
+  "bijgewerkt": "2026-12-07T10:52:12.088Z",
   "events": [
     {
-      "titel": "Trackday Zandvoort (Skylimitevents)",
+      "titel": "DF @ Zandvoort deel CCXXV (DF Trackdays)",
       "type": "trackday",
       "datum": "2026-12-07",
-      "start": "09:00",
-      "eind": "17:00",
+      "start": "",
+      "eind": "",
       "plaats": "Zandvoort",
-      "locatie": "Circuit Zandvoort, Burgemeester van Alphenstraat 108, 2041 KP Zandvoort",
+      "locatie": "Circuit Zandvoort",
       "lat": 52.3888,
       "lng": 4.5409,
-      "omschrijving": "Trackday van een hele dag, ook per ochtend of middag te boeken.",
-      "bron": "https://skylimitevents.com/en/event/trackday-zandvoort-7-12-2026-129/register"
+      "omschrijving": "Trackday voor auto's van DF Trackdays op Circuit Zandvoort. Mogelijk een gedeelde dag met de Skylimit-trackday. De prijzen verschillen per bron (€380 of €920).",
+      "bron": "https://en.europatrackdays.com/calendar-full"
+    },
+    {
+      "titel": "DF Exclusive Day @ Zandvoort deel XXVII (DF Trackdays)",
+      "type": "trackday",
+      "datum": "2026-12-08",
+      "start": "",
+      "eind": "",
+      "plaats": "Zandvoort",
+      "locatie": "Circuit Zandvoort",
+      "lat": 52.3888,
+      "lng": 4.5409,
+      "omschrijving": "Exclusieve trackday voor auto's van DF Trackdays op Circuit Zandvoort.",
+      "bron": "https://en.europatrackdays.com/calendar-full"
     },
     {
       "titel": "Verlichte Boerderijenroute N.O.P. (Flevoklassiekers)",
@@ -28,6 +41,45 @@
       "bron": "https://flevoklassiekers.nl/evenementenkalender/"
     },
     {
+      "titel": "DHRC Rallyhappening 2026",
+      "type": "toerrit",
+      "datum": "2026-12-12",
+      "start": "",
+      "eind": "",
+      "plaats": "Heeze",
+      "locatie": "Vertrek vanuit Heeze",
+      "lat": 51.383,
+      "lng": 5.571,
+      "omschrijving": "Tweedaagse klassieke rally op 12 en 13 december waarmee de Dutch Historic Rally Club het rallyseizoen afsluit. De route gaat over weggetjes in oostelijk Noord-Brabant. Minstens één persoon per equipe moet DHRC-lid zijn. Een ouder bericht noemde 6 en 7 december; de recentere bronnen noemen 12 en 13 december.",
+      "bron": "https://www.dhrc.nl/category/dhrc/"
+    },
+    {
+      "titel": "PureDriving trackday TT Circuit Assen",
+      "type": "trackday",
+      "datum": "2026-12-12",
+      "start": "",
+      "eind": "",
+      "plaats": "Assen",
+      "locatie": "TT Circuit Assen",
+      "lat": 52.9617,
+      "lng": 6.5236,
+      "omschrijving": "Trackday van PureDriving op het TT Circuit Assen.",
+      "bron": "https://www.ttcircuit.com/evenementen"
+    },
+    {
+      "titel": "RSZ Autosport trackday Zandvoort",
+      "type": "trackday",
+      "datum": "2026-12-13",
+      "start": "",
+      "eind": "",
+      "plaats": "Zandvoort",
+      "locatie": "Circuit Zandvoort",
+      "lat": 52.3888,
+      "lng": 4.5409,
+      "omschrijving": "Trackday van RSZ Autosport op Circuit Zandvoort met losse sessies (vanaf €48 per sessie).",
+      "bron": "https://en.europatrackdays.com/calendar-full"
+    },
+    {
       "titel": "Zandvoort trackday (OpenTrack)",
       "type": "trackday",
       "datum": "2026-12-14",
@@ -39,6 +91,45 @@
       "lng": 4.5409,
       "omschrijving": "Trackday van een hele dag met gratis instructie en fotografie. Volgens de bronnen uitverkocht.",
       "bron": "https://trackdayfinder.co.uk/trackday/opentrack/93a0c8bc8832fa508e41"
+    },
+    {
+      "titel": "Foto & Filmpjesavond (De Flevoklassiekers)",
+      "type": "meeting",
+      "datum": "2026-12-15",
+      "start": "20:00",
+      "eind": "22:00",
+      "plaats": "Dronten",
+      "locatie": "hsvd, Fazantendreef 20",
+      "lat": 52.527,
+      "lng": 5.713,
+      "omschrijving": "Clubavond van De Flevoklassiekers waar leden foto's en korte filmpjes laten zien over hun klassiekers, reizen en restauraties. Graag vooraf aanmelden.",
+      "bron": "https://flevoklassiekers.nl/event/foto-filmpjesavond/"
+    },
+    {
+      "titel": "Verlichte Boerderijenroute N.O.P. (tweede datum)",
+      "type": "toerrit",
+      "datum": "2026-12-18",
+      "start": "16:00",
+      "eind": "",
+      "plaats": "Urk",
+      "locatie": "De Rots, Urkerweg 64",
+      "lat": 52.66,
+      "lng": 5.63,
+      "omschrijving": "Tweede datum van de Verlichte Boerderijenroute door de Noordoostpolder van De Flevoklassiekers. De eerste datum is 11 december.",
+      "bron": "https://flevoklassiekers.nl/event/verlichte-boerderijenroute-n-o-p-2/"
+    },
+    {
+      "titel": "RSZ Autosport trackday Zandvoort",
+      "type": "trackday",
+      "datum": "2026-12-28",
+      "start": "12:00",
+      "eind": "16:00",
+      "plaats": "Zandvoort",
+      "locatie": "Circuit Zandvoort",
+      "lat": 52.3888,
+      "lng": 4.5409,
+      "omschrijving": "Middagtrackday van RSZ Autosport op Circuit Zandvoort met losse sessies (vanaf €48 per sessie). De tijden zijn de rijtijd op de baan.",
+      "bron": "https://en.europatrackdays.com/calendar-full"
     },
     {
       "titel": "Nieuwjaarsbijeenkomst 2027 (Flevoklassiekers)",
@@ -67,6 +158,19 @@
       "bron": "https://www.mecc.nl/events/interclassics-classic-car-show-maastricht-2027/"
     },
     {
+      "titel": "Moto4 Northern-cup 2026 (De Flevoklassiekers)",
+      "type": "meeting",
+      "datum": "2027-01-19",
+      "start": "20:00",
+      "eind": "",
+      "plaats": "Dronten",
+      "locatie": "hsvd, Fazantendreef 20",
+      "lat": 52.527,
+      "lng": 5.713,
+      "omschrijving": "Clubavond van De Flevoklassiekers waarop motorracer Nolke Douma vertelt over de Moto4 Northern Cup en zijn motoren en uitrusting laat zien. Het onderwerp is motoren, geen auto's.",
+      "bron": "https://flevoklassiekers.nl/event/moto4-northern-cup-2026/"
+    },
+    {
       "titel": "Kever Winterfestijn 2027",
       "type": "show",
       "datum": "2027-01-30",
@@ -80,6 +184,19 @@
       "bron": "https://www.klassiekerweb.nl/en/evenementen/kever-winterfestijn/"
     },
     {
+      "titel": "KNAF trackday TT Circuit Assen",
+      "type": "trackday",
+      "datum": "2027-02-13",
+      "start": "",
+      "eind": "",
+      "plaats": "Assen",
+      "locatie": "TT Circuit Assen",
+      "lat": 52.9617,
+      "lng": 6.5236,
+      "omschrijving": "Trackday van de KNAF op het TT Circuit Assen.",
+      "bron": "https://www.ttcircuit.com/evenementen"
+    },
+    {
       "titel": "Saab Winter Rally 2027",
       "type": "toerrit",
       "datum": "2027-02-13",
@@ -91,6 +208,19 @@
       "lng": 6.554,
       "omschrijving": "Kaartleesrally voor Saabs door Twente en de Achterhoek, in een sport-, toer- en leisureklasse. De eindtijd is bij benadering (ca. 19:45).",
       "bron": "https://saabwinterrally.nl/programma.html"
+    },
+    {
+      "titel": "Oldtimergarage Lemmer Aukema (De Flevoklassiekers)",
+      "type": "meeting",
+      "datum": "2027-02-16",
+      "start": "19:30",
+      "eind": "22:00",
+      "plaats": "Lemmer",
+      "locatie": "Stationsweg 14B",
+      "lat": 52.843,
+      "lng": 5.712,
+      "omschrijving": "Clubbezoek van De Flevoklassiekers aan de oldtimergarage van Erik Aukema, een bekende ontmoetingsplek voor klassiekerliefhebbers.",
+      "bron": "https://flevoklassiekers.nl/event/oldtimergarage-lemmer-aukema/"
     },
     {
       "titel": "Rensportschool Zandvoort trackday",
@@ -130,6 +260,19 @@
       "lng": 6.5234,
       "omschrijving": "Trackday voor auto's, georganiseerd door LIVA.",
       "bron": "https://www.ttcircuit.com/evenementen"
+    },
+    {
+      "titel": "Voorjaarsrit naar Lemelerveld (De Flevoklassiekers)",
+      "type": "toerrit",
+      "datum": "2027-03-06",
+      "start": "13:00",
+      "eind": "17:00",
+      "plaats": "Dronten",
+      "locatie": "Vertrek bij Beach Club Nu",
+      "lat": 52.525,
+      "lng": 5.718,
+      "omschrijving": "Voorjaarsrit van De Flevoklassiekers naar Lemelerveld. Het vertrek is bij Beach Club Nu. De coördinaten zijn bij benadering.",
+      "bron": "https://flevoklassiekers.nl/evenementenkalender/"
     },
     {
       "titel": "PureDriving Experience",
