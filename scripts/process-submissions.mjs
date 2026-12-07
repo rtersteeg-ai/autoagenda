@@ -157,7 +157,7 @@ for (const r of reviews) {
   };
   // Een aanmelding van de organisator vervangt een automatisch gevonden versie van hetzelfde evenement
   const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
-  const same = events.findIndex((e) => e.datum === event.datum && norm(e.plaats) === norm(event.plaats) && e.type === event.type);
+  const same = events.findIndex((e) => e.datum === event.datum && norm(e.plaats) === norm(event.plaats));
   if (same >= 0) events.splice(same, 1, event); else events.push(event);
   accepted++;
   console.log(`✓ goedgekeurd: ${event.datum} ${event.plaats} — ${event.titel}`);

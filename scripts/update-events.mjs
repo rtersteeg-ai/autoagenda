@@ -308,7 +308,8 @@ const valid = (e) =>
   inNL(e);
 
 const norm = (s) => (s || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
-const key = (e) => `${e.datum}|${norm(e.plaats)}|${e.type}`;
+// Zelfde datum + zelfde plaats = hetzelfde evenement, ook als Claude er een andere soort aan gaf
+const key = (e) => `${e.datum}|${norm(e.plaats)}`;
 
 const byKey = new Map(existing.map((e) => [key(e), e]));
 let added = 0, updated = 0, rejected = 0;
