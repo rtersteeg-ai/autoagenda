@@ -31,6 +31,10 @@
                  {
                      "url":  "https://www.knac.nl/knac-agenda/",
                      "notitie":  "KNAC-agenda: gemengde lijst. WEL opnemen: ritten (Voorjaarsrit e.d.; kaartleesrit of toerrit afhankelijk van de omschrijving), Cars \u0026 Coffee, meetings en shows in Nederland. NIET opnemen: workshops, cursussen, trainingen, kortingsacties en evenementen in het buitenland. Open \u0027Meer lezen\u0027 voor locatie en tijden."
+                 },
+                 {
+                     "url":  "https://rallynews.eu/kalender/",
+                     "notitie":  "RallyNews-kalender: klassieke rally\u0027s en ritten, de meeste zijn kaartleesritten/navigatierally\u0027s (type kaartleesrit), soms toerritten. De lijst toont ca. 2 maanden: volg de link \u0027Volgende Evenementen\u0027 voor latere datums. Open de evenementpagina\u0027s voor de startlocatie. NIET opnemen: ledenvergaderingen (ALV) en evenementen buiten Nederland."
                  }
              ],
     "agendas":  [
