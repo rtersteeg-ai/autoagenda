@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "0 5 * * 1"   # elke maandag om 05:00 UTC (06:00/07:00 NL-tijd)
   workflow_dispatch:       # handmatig starten via het tabblad "Actions"
+    inputs:
+      alleen_vaste_bronnen:
+        description: "Alleen de vaste bronnen lezen (niet zoeken op internet, goedkoper)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write          # nodig om events.json terug te zetten
@@ -29,6 +34,7 @@ jobs:
       - name: Evenementen zoeken met Claude
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ONLY_FIXED: ${{ inputs.alleen_vaste_bronnen && '1' || '' }}
         run: node scripts/update-events.mjs
 
       - name: Wijzigingen opslaan

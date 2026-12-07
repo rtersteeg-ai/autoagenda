@@ -18,6 +18,31 @@ const DATA_FILE = "events.json";
 const SOURCES_FILE = "bronnen.json";
 const TYPES = ["cars-coffee", "meeting", "show", "trackday", "toerrit", "kaartleesrit"];
 
+// ONLY_FIXED=1 → alleen de vaste bronnen lezen, niet zoeken op internet (goedkoper)
+const ONLY_FIXED = process.env.ONLY_FIXED === "1";
+
+// ---------- Kosten bijhouden (prijzen in dollars, Claude Opus 5.5) ----------
+const PRICE = { input: 4 / 1e6, output: 20 / 1e6, cacheRead: 0.2 / 1e6, cacheWrite: 5 / 1e6, search: 10 / 1000 };
+const cost = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0, searches: 0, fetches: 0 };
+function addUsage(u) {
+  if (!u) return;
+  cost.input += u.input_tokens || 0;
+  cost.output += u.output_tokens || 0;
+  cost.cacheRead += u.cache_read_input_tokens || 0;
+  cost.cacheWrite += u.cache_creation_input_tokens || 0;
+  cost.searches += u.server_tool_use?.web_search_requests || 0;
+  cost.fetches += u.server_tool_use?.web_fetch_requests || 0;
+}
+function costReport() {
+  const dollars =
+    cost.input * PRICE.input + cost.output * PRICE.output +
+    cost.cacheRead * PRICE.cacheRead + cost.cacheWrite * PRICE.cacheWrite +
+    cost.searches * PRICE.search;
+  return `Kosten deze run: ca. $${dollars.toFixed(2)} ` +
+    `(${Math.round((cost.input + cost.cacheRead + cost.cacheWrite) / 1000)}k tokens in, ${Math.round(cost.output / 1000)}k uit, ` +
+    `${cost.searches} zoekopdrachten, ${cost.fetches} pagina's gelezen)`;
+}
+
 const client = new Anthropic(); // leest ANTHROPIC_API_KEY uit de omgeving
 
 // ---------- Datums ----------
@@ -66,7 +91,27 @@ const RULES = `Regels:
 Deze evenementen staan al op de kaart; noem ze alleen opnieuw bij nieuwe of gecorrigeerde info:
 ${known}`;
 
-const PASSES = [
+const FIXED_ONLY_PASS = {
+  naam: "alleen vaste bronnen",
+  searches: 0,
+  fetches: 30,
+  prompt: `Je bent redacteur van een Nederlandse website met een kaart van autoevenementen.
+Vandaag is het ${iso(today)}. Lees de vaste bronnen hieronder en haal er alle autoevenementen in Nederland
+tussen ${iso(today)} en ${iso(until)} uit. Je kunt NIET zoeken op internet, alleen pagina's openen met web_fetch.
+Open eerst elke vaste bron, en daarna waar nodig de detailpagina's die erop gelinkt staan (voor locatie,
+tijden of latere datums). Volg de notitie bij elke bron.
+
+Soorten: cars-coffee (Cars & Coffee, ochtendmeetings), meeting (automeetings, treffens, clubmeetings),
+show (shows, beurzen, oldtimerdagen), trackday, toerrit (vaste of uitgepijlde route),
+kaartleesrit (kaartlees-, puzzel-, oriëntatie- en navigatieritten).
+
+Vaste bronnen:
+${fixedList}
+
+${RULES}`,
+};
+
+const PASSES = ONLY_FIXED ? [FIXED_ONLY_PASS] : [
   {
     naam: "meetings & cars-coffee",
     searches: 15,
@@ -123,12 +168,12 @@ async function research(pass) {
       fallbacks: "default", // bij een weigering automatisch een ander model laten proberen
       output_config: { effort: "high" },
       tools: [
-        {
+        ...(pass.searches > 0 ? [{
           type: "web_search_20260209",
           name: "web_search",
           max_uses: pass.searches,
           user_location: { type: "approximate", country: "NL" },
-        },
+        }] : []),
         {
           type: "web_fetch_20260209",
           name: "web_fetch",
@@ -139,6 +184,7 @@ async function research(pass) {
       messages,
     });
     const msg = await stream.finalMessage();
+    addUsage(msg.usage);
 
     text += msg.content.filter((b) => b.type === "text").map((b) => b.text).join("\n");
     console.log(`[${pass.naam}] ronde ${round + 1}: stop_reason=${msg.stop_reason}, tokens in/uit=${msg.usage.input_tokens}/${msg.usage.output_tokens}`);
@@ -216,6 +262,7 @@ ${research_}
   }],
 });
 
+addUsage(extract.usage);
 if (extract.stop_reason === "refusal") throw new Error("Claude weigerde de omzetting.");
 const textBlock = extract.content.find((b) => b.type === "text");
 if (!textBlock) throw new Error(`Geen JSON ontvangen (stop_reason=${extract.stop_reason}).`);
@@ -256,3 +303,5 @@ const merged = [...byKey.values()].sort((a, b) => a.datum.localeCompare(b.datum)
 
 await writeFile(DATA_FILE, JSON.stringify({ bijgewerkt: new Date().toISOString(), events: merged }, null, 2) + "\n");
 console.log(`Klaar: ${added} nieuw, ${updated} bijgewerkt, ${rejected} afgekeurd → ${merged.length} totaal`);
+console.log(`Modus: ${ONLY_FIXED ? "alleen vaste bronnen" : "volledig (vaste bronnen + zoeken op internet)"}`);
+console.log(costReport());
