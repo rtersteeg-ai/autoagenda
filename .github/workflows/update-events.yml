@@ -3,6 +3,7 @@ name: Evenementen bijwerken
 on:
   schedule:
     - cron: "0 5 * * 1"   # elke maandag om 05:00 UTC (06:00/07:00 NL-tijd)
+                           # oneven weken: volledige ronde, even weken: alleen vaste bronnen
   workflow_dispatch:       # handmatig starten via het tabblad "Actions"
     inputs:
       alleen_vaste_bronnen:
@@ -31,10 +32,26 @@ jobs:
       - name: Installeren
         run: npm install --no-audit --no-fund
 
+      - name: Modus bepalen
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            week=$(date -u +%V)
+            if [ $((10#$week % 2)) -eq 1 ]; then
+              echo "Week $week (oneven): volledige ronde"
+              echo "only_fixed=" >> "$GITHUB_OUTPUT"
+            else
+              echo "Week $week (even): alleen vaste bronnen"
+              echo "only_fixed=1" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "only_fixed=${{ inputs.alleen_vaste_bronnen && '1' || '' }}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Evenementen zoeken met Claude
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ONLY_FIXED: ${{ inputs.alleen_vaste_bronnen && '1' || '' }}
+          ONLY_FIXED: ${{ steps.mode.outputs.only_fixed }}
         run: node scripts/update-events.mjs
 
       - name: Wijzigingen opslaan
