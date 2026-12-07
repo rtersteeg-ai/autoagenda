@@ -1,0 +1,40 @@
+name: Evenementen bijwerken
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"   # elke maandag om 05:00 UTC (06:00/07:00 NL-tijd)
+  workflow_dispatch:       # handmatig starten via het tabblad "Actions"
+
+permissions:
+  contents: write          # nodig om events.json terug te zetten
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Installeren
+        run: npm install --no-audit --no-fund
+
+      - name: Evenementen zoeken met Claude
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node scripts/update-events.mjs
+
+      - name: Wijzigingen opslaan
+        run: |
+          git config user.name "autoagenda-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add events.json
+          if git diff --staged --quiet; then
+            echo "Geen wijzigingen."
+          else
+            git commit -m "Evenementen automatisch bijgewerkt"
+            git push
+          fi

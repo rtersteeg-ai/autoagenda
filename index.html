@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autoagenda NL – kaart met automeetings</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◉</span>
+      <div>
+        <h1>Autoagenda NL</h1>
+        <p>Automeetings, cars &amp; coffee en meer bij jou in de buurt</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="controls">
+        <input id="search" type="search" placeholder="Zoek op naam of plaats…" autocomplete="off">
+
+        <div class="chips" id="typeFilters"></div>
+
+        <div class="periods" id="periodFilters">
+          <button data-period="week">Deze week</button>
+          <button data-period="month">Deze maand</button>
+          <button data-period="3m">3 maanden</button>
+          <button data-period="all" class="active">Alles</button>
+        </div>
+
+        <div class="count"><span id="count"></span> <span id="updated" class="updated"></span></div>
+      </div>
+
+      <ul class="list" id="list"></ul>
+    </aside>
+
+    <section class="map-wrap">
+      <div id="map"></div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

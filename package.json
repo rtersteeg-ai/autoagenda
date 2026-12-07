@@ -1,0 +1,11 @@
+{
+  "name": "autoagenda-nl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "update-events": "node scripts/update-events.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}
