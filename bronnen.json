@@ -1,60 +1,64 @@
 {
-    "vast":  [
-                 {
-                     "url":  "https://classiccarratings.com/nl/event-calendar/",
-                     "notitie":  "ClassicCarRatings evenementenkalender: meetings en shows."
-                 },
-                 {
-                     "url":  "https://classiccarratings.com/nl/event-calendar/cars-op-de-cuyp-2/",
-                     "notitie":  "Cars op de Cuyp, Albert Cuypstraat Amsterdam: terugkerende koffiemeeting elke eerste zondag van de maand."
-                 },
-                 {
-                     "url":  "https://www.youngtimersdepodcast.nl/evenementen",
-                     "notitie":  "Youngtimers De Podcast: organiseert de youngtimermeetings \u0027Kannetjes \u0026 Karretjes\u0027 / \u0027Sparretjes \u0026 Karretjes\u0027."
-                 },
-                 {
-                     "url":  "https://linktr.ee/koele_karren",
-                     "notitie":  "Koele Karren (\u0027Oude Karren, Jong Volk\u0027): youngtimermeetings, genummerd (#1 t/m #5 geweest). Nieuwe edities worden vooral op Instagram aangekondigd: zoek ook op \u0027Koele Karren\u0027."
-                 },
-                 {
-                     "url":  "https://www.dhrc.nl/kalender/",
-                     "notitie":  "Dutch Historic Rally Club: kalender met klassieke rally\u0027s, veel daarvan kaartleesritten (type kaartleesrit) of toerritten."
-                 },
-                 {
-                     "url":  "https://amac.tv/clubritten/",
-                     "notitie":  "AMAC clubritten: overzicht met datums van kaartleesritten (type kaartleesrit). Open de detailpagina van elke rit (links op de pagina) voor startlocatie en tijden."
-                 },
-                 {
-                     "url":  "https://vriendenkring-klassiekers.nl/evenementen-kalender-overzicht/",
-                     "notitie":  "Vriendenkring Klassiekers (Almere): Cars \u0026 Coffee-ochtenden voor auto\u0027s van 25+ jaar (niet-donateurs kunnen zich aanmelden, dus opnemen) en de Midland Classic Show (type show). Open \u0027Meer informatie\u0027 voor de locatie als die op het overzicht ontbreekt."
-                 },
-                 {
-                     "url":  "https://www.knac.nl/knac-agenda/",
-                     "notitie":  "KNAC-agenda: gemengde lijst. WEL opnemen: ritten (Voorjaarsrit e.d.; kaartleesrit of toerrit afhankelijk van de omschrijving), Cars \u0026 Coffee, meetings en shows in Nederland. NIET opnemen: workshops, cursussen, trainingen, kortingsacties en evenementen in het buitenland. Open \u0027Meer lezen\u0027 voor locatie en tijden."
-                 },
-                 {
-                     "url":  "https://rallynews.eu/kalender/",
-                     "notitie":  "RallyNews-kalender: klassieke rally\u0027s en ritten, de meeste zijn kaartleesritten/navigatierally\u0027s (type kaartleesrit), soms toerritten. De lijst toont ca. 2 maanden: volg de link \u0027Volgende Evenementen\u0027 voor latere datums. Open de evenementpagina\u0027s voor de startlocatie. NIET opnemen: ledenvergaderingen (ALV) en evenementen buiten Nederland."
-                 },
-                 {
-                     "url":  "https://amklassiek.nl/oldtimer-evenementen-kalender/",
-                     "notitie":  "Auto Motor Klassiek-kalender: groot (100+ evenementen, NL en BE), dagelijks bijgewerkt. Lees ook de rubriekpagina\u0027s /clubdagen/ (meetings, Cars \u0026 Coffee), /toertochten/ (toerritten, kaartleesritten, rally\u0027s) en /beurzen/ (shows) onder deze URL, en volg paginering voor latere datums. NIET opnemen: evenementen in Belgie of elders buiten Nederland, miniaturen- en automobiliabeurzen, veilingen, doorlopende tentoonstellingen en evenementen alleen voor motoren."
-                 },
-                 {
-                     "url":  "https://autobaak.nl/evenementen/",
-                     "notitie":  "Autobaak-evenementenlijst (NL en BE, 12 maanden vooruit). Indeling: autobeurzen, oldtimers, supercars, tuning/JDM en elektrisch = show; merk- en clubdagen = meeting of show; circuit = trackday of show; toertochten = toerrit of kaartleesrit. NIET opnemen: evenementen in Belgie (BE), vakbeurzen (alleen vakbezoekers) en evenementen met \u0027Datum volgt\u0027 zonder concrete dag."
-                 }
-             ],
-    "agendas":  [
-                    "https://flevoklassiekers.nl/evenementenkalender/",
-                    "https://www.ttcircuit.com/evenementen",
-                    "https://www.klassiekerweb.nl/en/evenementen/",
-                    "https://www.octanemagazine.nl/tag/cars-and-coffee/",
-                    "https://www.oldtimerweb.nl/oldtimer-evenementen",
-                    "https://www.car-meeting.nl/",
-                    "https://en.europatrackdays.com/calendar-full",
-                    "https://trackdayfinder.co.uk/",
-                    "https://www.circuitzandvoort.nl/en/calendar/featured/",
-                    "https://www.autosport.be/circuit/15/circuit-zandvoort.html"
-                ]
+  "vast": [
+    {
+      "url": "https://classiccarratings.com/nl/event-calendar/",
+      "notitie": "ClassicCarRatings evenementenkalender: meetings en shows."
+    },
+    {
+      "url": "https://classiccarratings.com/nl/event-calendar/cars-op-de-cuyp-2/",
+      "notitie": "Cars op de Cuyp, Albert Cuypstraat Amsterdam: terugkerende koffiemeeting elke eerste zondag van de maand."
+    },
+    {
+      "url": "https://www.youngtimersdepodcast.nl/evenementen",
+      "notitie": "Youngtimers De Podcast: organiseert de youngtimermeetings 'Kannetjes & Karretjes' / 'Sparretjes & Karretjes'."
+    },
+    {
+      "url": "https://linktr.ee/koele_karren",
+      "notitie": "Koele Karren ('Oude Karren, Jong Volk'): youngtimermeetings, genummerd (#1 t/m #5 geweest). Nieuwe edities worden vooral op Instagram aangekondigd: zoek ook op 'Koele Karren'."
+    },
+    {
+      "url": "https://www.dhrc.nl/kalender/",
+      "notitie": "Dutch Historic Rally Club: kalender met klassieke rally's, veel daarvan kaartleesritten (type kaartleesrit) of toerritten."
+    },
+    {
+      "url": "https://amac.tv/clubritten/",
+      "notitie": "AMAC clubritten: overzicht met datums van kaartleesritten (type kaartleesrit). Open de detailpagina van elke rit (links op de pagina) voor startlocatie en tijden."
+    },
+    {
+      "url": "https://vriendenkring-klassiekers.nl/evenementen-kalender-overzicht/",
+      "notitie": "Vriendenkring Klassiekers (Almere): Cars & Coffee-ochtenden voor auto's van 25+ jaar (niet-donateurs kunnen zich aanmelden, dus opnemen) en de Midland Classic Show (type show). Open 'Meer informatie' voor de locatie als die op het overzicht ontbreekt."
+    },
+    {
+      "url": "https://www.knac.nl/knac-agenda/",
+      "notitie": "KNAC-agenda: gemengde lijst. WEL opnemen: ritten (Voorjaarsrit e.d.; kaartleesrit of toerrit afhankelijk van de omschrijving), Cars & Coffee, meetings en shows in Nederland. NIET opnemen: workshops, cursussen, trainingen, kortingsacties en evenementen in het buitenland. Open 'Meer lezen' voor locatie en tijden."
+    },
+    {
+      "url": "https://rallynews.eu/kalender/",
+      "notitie": "RallyNews-kalender: klassieke rally's en ritten, de meeste zijn kaartleesritten/navigatierally's (type kaartleesrit), soms toerritten. De lijst toont ca. 2 maanden: volg de link 'Volgende Evenementen' voor latere datums. Open de evenementpagina's voor de startlocatie. NIET opnemen: ledenvergaderingen (ALV) en evenementen buiten Nederland."
+    },
+    {
+      "url": "https://amklassiek.nl/oldtimer-evenementen-kalender/",
+      "notitie": "Auto Motor Klassiek-kalender: groot (100+ evenementen, NL en BE), dagelijks bijgewerkt. Lees ook de rubriekpagina's /clubdagen/ (meetings, Cars & Coffee), /toertochten/ (toerritten, kaartleesritten, rally's) en /beurzen/ (shows) onder deze URL, en volg paginering voor latere datums. NIET opnemen: evenementen in Belgie of elders buiten Nederland, miniaturen- en automobiliabeurzen, veilingen, doorlopende tentoonstellingen en evenementen alleen voor motoren."
+    },
+    {
+      "url": "https://autobaak.nl/evenementen/",
+      "notitie": "Autobaak-evenementenlijst (NL en BE, 12 maanden vooruit). Indeling: autobeurzen, oldtimers, supercars, tuning/JDM en elektrisch = show; merk- en clubdagen = meeting of show; circuit = trackday of show; toertochten = toerrit of kaartleesrit. NIET opnemen: evenementen in Belgie (BE), vakbeurzen (alleen vakbezoekers) en evenementen met 'Datum volgt' zonder concrete dag."
+    }
+  ],
+  "agendas": [
+    "https://flevoklassiekers.nl/evenementenkalender/",
+    "https://www.ttcircuit.com/evenementen",
+    "https://www.klassiekerweb.nl/en/evenementen/",
+    "https://www.octanemagazine.nl/tag/cars-and-coffee/",
+    "https://www.oldtimerweb.nl/oldtimer-evenementen",
+    "https://www.car-meeting.nl/",
+    "https://en.europatrackdays.com/calendar-full",
+    "https://trackdayfinder.co.uk/",
+    "https://www.circuitzandvoort.nl/en/calendar/featured/",
+    "https://www.autosport.be/circuit/15/circuit-zandvoort.html",
+    "https://rallynews.eu/kalender/lijst/pagina/2/",
+    "https://amac.tv/rittenkalender-2027/",
+    "https://vriendenkring-klassiekers.nl/evenementen-extern/",
+    "https://classiccarratings.com/nl/events-calendar/maand/"
+  ]
 }
